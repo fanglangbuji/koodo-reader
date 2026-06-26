@@ -25,6 +25,8 @@ class SettingSwitch extends React.Component<
       isHyphenation: ConfigService.getReaderConfig("isHyphenation") === "yes",
       isOrphanWidow: ConfigService.getReaderConfig("isOrphanWidow") === "yes",
       isAllowScript: ConfigService.getReaderConfig("isAllowScript") === "yes",
+       ignoreJapaneseRubyAnnotations:
+        ConfigService.getReaderConfig("ignoreJapaneseRubyAnnotations") === "yes",
       isStartFromEven:
         ConfigService.getReaderConfig("isStartFromEven") === "yes",
       isHideBackground:

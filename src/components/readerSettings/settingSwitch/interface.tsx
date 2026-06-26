@@ -34,6 +34,7 @@ export interface SettingSwitchState {
   isInvert: boolean;
   isStartFromEven: boolean;
   isAllowScript: boolean;
+  ignoreJapaneseRubyAnnotations: boolean;
   isHyphenation: boolean;
   isOrphanWidow: boolean;
   isBionic: boolean;

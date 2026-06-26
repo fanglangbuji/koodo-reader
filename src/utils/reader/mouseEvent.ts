@@ -3,6 +3,7 @@ import { isElectron } from "react-device-detect";
 import { getIframeDoc, getIframeWin } from "./docUtil";
 import { handleExitFullScreen, handleFullScreen, sleep } from "../common";
 import Hammer from "hammerjs";
+import { processSelectionText } from "../selection/selectionProcessor";
 import TTSUtil from "./ttsUtil";
 declare var window: any;
 
@@ -12,13 +13,23 @@ let throttleTime =
 export const getSelection = (format: string, bookKey?: string) => {
   let docs = getIframeDoc(format, bookKey);
   let text = "";
+  let ignoreJapaneseRubyAnnotations =
+    ConfigService.getReaderConfig("ignoreJapaneseRubyAnnotations") === "yes";
+
   for (let i = 0; i < docs.length; i++) {
     let doc = docs[i];
     if (!doc) continue;
     let sel = doc.getSelection();
     if (!sel) continue;
     text = sel.toString();
-    text = text && text.trim();
+    text = processSelectionText(text, {
+      format,
+      bookKey,
+      selection: sel,
+      document: doc,
+      ignoreJapaneseRubyAnnotations,
+    });
+
     if (text) {
       break;
     }

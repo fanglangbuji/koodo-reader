@@ -493,6 +493,11 @@ export const readerSettingList = [
     isPDF: false,
   },
   {
+    title: "Ignore Japanese ruby annotations",
+    propName: "ignoreJapaneseRubyAnnotations",
+    isPDF: false,
+  },
+  {
     title: "Enable hyphenation",
     propName: "isHyphenation",
     isPDF: false,
