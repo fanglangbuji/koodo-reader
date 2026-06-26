@@ -43,7 +43,17 @@ class styleUtil {
   }
   // get default css for iframe
   static getDefaultCss(bookKey: string) {
-    return StyleHelper.getDefaultCss(ConfigService, bookKey);
+    let css = StyleHelper.getDefaultCss(ConfigService, bookKey);
+    if (ConfigService.getReaderConfig("ignoreJapaneseRubyAnnotations") === "yes") {
+      css += `
+rt,
+rp {
+  user-select: none;
+  -webkit-user-select: none;
+}
+`;
+    }
+    return css;
   }
 
   static async applyReaderFonts(rendition: any): Promise<void> {

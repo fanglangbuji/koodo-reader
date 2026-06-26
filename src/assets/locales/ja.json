@@ -832,6 +832,7 @@
   "Bookmark already exists": "ブックマークは既に存在します",
   "Visit online version": "オンラインバージョンを表示",
   "Enable hyphenation": "ハイフネーションを有効にする",
+  "Ignore Japanese ruby annotations": "日本語のルビを無視",
   "Shortcuts": "ショートカットキー",
   "The audiobook feature has been moved to the bottom right of the book page": "オーディオブック機能は書籍ページの右下に移動しました",
   "Hide audiobook button": "オーディオブックボタンを非表示",

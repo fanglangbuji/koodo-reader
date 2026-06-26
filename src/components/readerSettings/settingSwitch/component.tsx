@@ -26,6 +26,8 @@ class SettingSwitch extends React.Component<
       isKeepPDFBackground:
         ConfigService.getReaderConfig("isKeepPDFBackground") === "yes",
       isAllowScript: ConfigService.getReaderConfig("isAllowScript") === "yes",
+      ignoreJapaneseRubyAnnotations:
+        ConfigService.getReaderConfig("ignoreJapaneseRubyAnnotations") === "yes",
       isStartFromEven:
         ConfigService.getReaderConfig("isStartFromEven") === "yes",
       isHideBackground:
