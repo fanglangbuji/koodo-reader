@@ -19,6 +19,26 @@ export function processSelectionText(
   return result;
 }
 
+export function processReaderHtml(
+  html: string,
+  context: SelectionProcessContext
+): string {
+  const doc = context.document || document;
+  const container = doc.createElement("div");
+
+  container.innerHTML = html;
+
+  if (context.ignoreJapaneseRubyAnnotations) {
+    removeRubyAnnotationsFromElement(container);
+  }
+
+  return trimSelectionText(container.textContent || "");
+}
+
+function removeRubyAnnotationsFromElement(element: Element): void {
+  element.querySelectorAll("rt, rp").forEach((node) => node.remove());
+}
+
 function removeRubyAnnotations(
   fallbackText: string,
   context: SelectionProcessContext
@@ -42,13 +62,7 @@ function removeRubyAnnotations(
       container.appendChild(selection.getRangeAt(i).cloneContents());
     }
 
-    const annotations = container.querySelectorAll("rt, rp");
-
-    if (annotations.length === 0) {
-      return fallbackText;
-    }
-
-    annotations.forEach((node) => node.remove());
+    removeRubyAnnotationsFromElement(container);
 
     return trimSelectionText(container.textContent || fallbackText);
   } catch {

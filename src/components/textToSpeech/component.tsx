@@ -2,6 +2,7 @@ import React from "react";
 import { TextToSpeechProps, TextToSpeechState } from "./interface";
 import { Trans } from "react-i18next";
 import { speedList } from "../../constants/dropdownList";
+import { processReaderHtml, SelectionProcessContext} from "../../utils/selection/selectionProcessor";
 import {
   ConfigService,
   KookitConfig,
@@ -553,10 +554,25 @@ class TextToSpeech extends React.Component<
     if (ConfigService.getReaderConfig("isSliding") === "yes") {
       await sleep(1000);
     }
-    let nodeList = [];
-    let nodeTextList = (await this.props.htmlBook.rendition.audioText()).filter(
-      (item: string) => item && item.trim()
-    );
+    let nodeList: any = [];
+    let nodeTextList: string[] = [];
+    const ignoreRuby = ConfigService.getReaderConfig("ignoreJapaneseRubyAnnotations") === "yes";
+
+    if (ignoreRuby && this.props.htmlBook.rendition.audioHtml) {
+      const context: SelectionProcessContext = {
+        format: this.props.currentBook.format,
+        bookKey: this.props.currentBook.key,
+        document: document,
+        ignoreJapaneseRubyAnnotations: ignoreRuby,
+      };
+      nodeTextList = (await this.props.htmlBook.rendition.audioHtml())
+        .map((html: string) => processReaderHtml(html, context))
+        .filter((item: string) => item && item.trim());
+    } else {
+      nodeTextList = (await this.props.htmlBook.rendition.audioText()).filter(
+        (item: string) => item && item.trim()
+      );
+    }
     let rawNodeList: string[][] = [];
     if (
       this.props.currentBook.format === "PDF" &&
